@@ -7,7 +7,7 @@
 **V3D** is a lightweight, high-performance 3D asset serialization and archive container format designed for modern simulators, game engines, and graphics pipelines.
 
 The repository provides two core components:
-1. **`v3d.hpp`**: A single-header C++17 library for encoding, decoding, validating, and streaming 3D meshes, skeletons, materials, textures, scene metadata, and multi-asset `.v3d` archives.
+1. **`v3d.h`**: A single-header C++17 library for encoding, decoding, validating, and streaming 3D meshes, skeletons, materials, textures, scene metadata, and multi-asset `.v3d` archives.
 2. **`v3d.hlsl` / `v3d.ush`**: An engine-independent HLSL shader library providing a robust, derivative-consistent 4-layer terrain shading contract for Unreal Engine and custom DirectX/Vulkan renderers.
 
 ---
@@ -46,16 +46,16 @@ The repository provides two core components:
 ## Quick Start: C++ API
 
 ### 1. Single-Header Integration
-Include `v3d.hpp` directly into your C++17 project:
+Include `v3d.h` directly into your C++17 project:
 
 ```cpp
-#include "v3d.hpp"
+#include "v3d.h"
 // or if using CMake target: #include <v3d/v3d.hpp>
 ```
 
 ### 2. Creating and Encoding a Mesh
 ```cpp
-#include <v3d/v3d.hpp>
+#include "v3d.h"
 #include <iostream>
 
 void CreateSimpleTriangle() {
@@ -89,7 +89,7 @@ void CreateSimpleTriangle() {
 
 ### 3. Streaming Archive Authoring & Reading
 ```cpp
-#include <v3d/v3d.hpp>
+#include "v3d.hpp"
 
 void WriteAndReadArchive(const std::string& filepath) {
     std::string err;
