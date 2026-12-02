@@ -14,7 +14,7 @@ The repository provides two core components:
 
 ## Key Highlights
 
-- **Zero Third-Party Dependencies**: The C++ library (`v3d.hpp`) relies solely on the C++17 standard library for all uncompressed operations. An optional decompression callback hook is provided for zlib-compressed archives.
+- **Zero Third-Party Dependencies**: The C++ library (`v3d.h`) relies solely on the C++17 standard library for all uncompressed operations. An optional decompression callback hook is provided for zlib-compressed archives.
 - **Deterministic Binary Encoding**: Explicit little-endian byte ordering, IEEE-754 standard floating-point representation, and length-prefixed UTF-8 strings. No raw C++ struct dumps or compiler padding dependencies.
 - **Authored Simulation Coordinates**: Standardized left-handed Z-up coordinates ($+X$ forward, $+Y$ right, $+Z$ up) measured in centimeters. Quaternions in $(X, Y, Z, W)$ order; scale-rotate-translate (TRS) transform convention.
 - **4KB-Aligned Streaming Archive**: Revision 6 archive architecture with 4096-byte alignment, 64-byte fixed headers, CRC32 integrity validation, and separate directory/metadata tables.
@@ -33,9 +33,7 @@ The repository provides two core components:
 ├── docs/
 │   └── V3D_FORMAT.md           # Complete binary format and archive specification
 ├── include/
-│   ├── v3d.hpp                 # Single-header C++17 library (root include)
-│   └── v3d/
-│       └── v3d.hpp             # Canonical namespaced include path
+│   └── v3d.h                 # Single-header C++17 library (root include)
 └── shaders/
     ├── v3d.hlsl                # HLSL terrain shading contract (SM 5.0+)
     └── v3d.ush                 # Unreal Engine shader include alias
@@ -50,7 +48,7 @@ Include `v3d.h` directly into your C++17 project:
 
 ```cpp
 #include "v3d.h"
-// or if using CMake target: #include <v3d/v3d.hpp>
+// or if using CMake target: #include <v3d/v3d.h>
 ```
 
 ### 2. Creating and Encoding a Mesh
@@ -89,7 +87,7 @@ void CreateSimpleTriangle() {
 
 ### 3. Streaming Archive Authoring & Reading
 ```cpp
-#include "v3d.hpp"
+#include "v3d.h"
 
 void WriteAndReadArchive(const std::string& filepath) {
     std::string err;
