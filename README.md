@@ -8,7 +8,7 @@
 
 The repository provides two core components:
 1. **`v3d.h`**: A single-header C++17 library for encoding, decoding, validating, and streaming 3D meshes, skeletons, materials, textures, scene metadata, and multi-asset `.v3d` archives.
-2. **`v3d.hlsl` / `v3d.ush`**: An engine-independent HLSL shader library providing a robust, derivative-consistent 4-layer terrain shading contract for Unreal Engine and custom DirectX/Vulkan renderers.
+2. **`v3d.hlsl`**: An engine-independent HLSL shader library providing a robust, derivative-consistent 4-layer terrain shading contract for Unreal Engine and custom DirectX/Vulkan renderers.
 
 ---
 
@@ -35,8 +35,7 @@ The repository provides two core components:
 ├── include/
 │   └── v3d.h                 # Single-header C++17 library (root include)
 └── shaders/
-    ├── v3d.hlsl                # HLSL terrain shading contract (SM 5.0+)
-    └── v3d.ush                 # Unreal Engine shader include alias
+    └── v3d.hlsl                # HLSL terrain shading contract (SM 5.0+)
 ```
 
 ---
@@ -123,7 +122,7 @@ void WriteAndReadArchive(const std::string& filepath) {
 The shader contract in `shaders/v3d.hlsl` blends 4 layers of `Texture2DArray` textures using baked vertex RGBA weights:
 
 ```hlsl
-#include "v3d.hlsl" // Or #include "/Project/Shaders/v3d.ush" in Unreal Engine
+#include "v3d.hlsl"
 
 // In Pixel Shader / Unreal Custom Node:
 float3 NormalTS, ORM, Emissive;
